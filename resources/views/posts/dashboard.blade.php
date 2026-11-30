@@ -36,20 +36,11 @@
 
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-5">
-
-                <x-stat-card
-                    label="Published Projects"
-                    :value="$publishedProjects"
-                    color="text-green-600"
-                />
-
-                <x-stat-card
-                    label="Draft Projects"
-                    :value="$draftProjects"
-                    color="text-yellow-600"
-                />
-
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 mt-5">
+                <x-stat-card label="Published Projects" :value="$publishedProjects" color="text-green-600" />
+                <x-stat-card label="Draft Projects" :value="$draftProjects" color="text-yellow-600" />
+                <x-stat-card label="Messages" :value="$totalMessages" color="text-indigo-600" />
+                <x-stat-card label="Belum Dibaca" :value="$unreadMessages" color="text-red-600" />
             </div>
 
             <div class="bg-white shadow rounded p-6 mt-6">

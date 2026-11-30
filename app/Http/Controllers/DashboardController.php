@@ -6,6 +6,7 @@ use App\Models\Category;
 use App\Models\Project;
 use App\Models\Skill;
 use App\Models\Technology;
+use App\Models\Contact;
 
 class DashboardController extends Controller
 {
@@ -39,6 +40,9 @@ class DashboardController extends Controller
             )->get(),
 
             'topSkill' => Skill::latest('id')->first(),
+
+            'totalMessages' => Contact::count(),
+            'unreadMessages' => Contact::where('is_read', false)->count(),
 
         ]);
     }

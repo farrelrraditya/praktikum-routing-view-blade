@@ -9,6 +9,8 @@ use App\Http\Controllers\DashboardController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\SkillController;
 use App\Http\Controllers\ProjectGalleryController;
+use App\Http\Controllers\ContactController;
+use App\Http\Controllers\ContactAdminController;
 
 Route::get('/portfolio', [PortfolioController::class, 'index'])
     ->name('portfolio.index');
@@ -53,6 +55,8 @@ Route::prefix('post')
             [ProjectGalleryController::class, 'updateCaption']
         )->name('projects.gallery.caption.update');
 
+        Route::get('contacts', [ContactAdminController::class, 'index'])->name('contacts.index');
+        Route::get('contacts/{contact}', [ContactAdminController::class, 'show'])->name('contacts.show');
 
     });
 
@@ -75,3 +79,8 @@ Route::get('/post/profile-saya', function () {
         'user' => Auth::user(),
     ]);
 })->middleware('auth')->name('post.profile-saya');
+
+Route::get('/contact', [ContactController::class, 'create'])->name('contact');
+Route::post('/contact', [ContactController::class, 'store'])
+    ->middleware('throttle:contact')
+    ->name('contact.store');

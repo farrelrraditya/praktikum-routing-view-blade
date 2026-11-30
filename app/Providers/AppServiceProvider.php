@@ -2,8 +2,10 @@
 
 namespace App\Providers;
 
+use Illuminate\Cache\RateLimiting\Limit;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
-use Illuminate\Pagination\Paginator; // 1. Import class ini
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -14,6 +16,7 @@ class AppServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
-        Paginator::useBootstrapFive(); // 2. Tambahkan baris ini
+        RateLimiter::for('portfolio-api', fn (Request $r) => Limit::perMinute(60)->by($r->ip()));
+        RateLimiter::for('contact', fn (Request $r) => Limit::perMinute(3)->by($r->ip()));
     }
 }
