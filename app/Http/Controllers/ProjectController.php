@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Category;
 use App\Models\Project;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Storage;
 
 class ProjectController extends Controller
@@ -77,6 +78,9 @@ class ProjectController extends Controller
             throw $e;
         }
 
+        // Invalidation: data project berubah, cache card unggulan dihapus.
+        Cache::forget('portfolio.featured');
+
         return redirect()
             ->route('post.projects.index')
             ->with('success', 'Project berhasil ditambahkan.');
@@ -99,7 +103,6 @@ class ProjectController extends Controller
         ]);
     }
 
-
     public function update(Request $request, Project $project)
     {
         $validated = $request->validate([
@@ -108,6 +111,8 @@ class ProjectController extends Controller
             'category_id' => 'required|exists:categories,id',
             'thumbnail' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048|dimensions:min_width=400,min_height=300',
         ]);
+
+        $validated['is_featured'] = $request->boolean('is_featured');
 
         $oldThumbnail = $project->thumbnail;
 
@@ -118,6 +123,9 @@ class ProjectController extends Controller
         }
 
         $project->update($validated);
+
+        // Invalidation: dipanggil SETELAH data tersimpan.
+        Cache::forget('portfolio.featured');
 
         if (
             $request->hasFile('thumbnail') &&
@@ -148,6 +156,9 @@ class ProjectController extends Controller
         // Menghapus project juga menghapus record gallery
         // melalui foreign key cascadeOnDelete.
         $project->delete();
+
+        // Invalidation: dipanggil SETELAH data terhapus.
+        Cache::forget('portfolio.featured');
 
         // File fisik dibersihkan setelah record berhasil dihapus.
         Storage::disk('public')->delete($paths);

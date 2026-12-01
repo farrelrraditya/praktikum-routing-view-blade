@@ -43,6 +43,43 @@
                 <x-stat-card label="Belum Dibaca" :value="$unreadMessages" color="text-red-600" />
             </div>
 
+            {{-- Latihan 4: status antrean job --}}
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-5">
+                <x-stat-card label="Job Pending" :value="$pendingJobs" color="text-indigo-600" />
+                <x-stat-card label="Job Gagal" :value="$failedJobs" color="text-red-600" />
+            </div>
+
+            {{-- Latihan 2: status cache portfolio --}}
+            <div class="bg-white shadow rounded p-6 mt-6">
+
+                <h3 class="font-bold text-lg mb-4">
+                    Status Cache Portfolio
+                </h3>
+
+                @if (session('success'))
+                    <p class="text-green-600 mb-3">
+                        {{ session('success') }}
+                    </p>
+                @endif
+
+                <ul class="text-sm">
+                    @foreach ($cacheStatus as $key => $exists)
+                        <li class="flex justify-between border-b py-2">
+                            <span>{{ $key }}</span>
+                            <span class="{{ $exists ? 'text-green-600' : 'text-gray-500' }}">
+                                {{ $exists ? 'Tersimpan' : 'Kosong' }}
+                            </span>
+                        </li>
+                    @endforeach
+                </ul>
+
+                <form action="{{ route('post.cache.clear') }}" method="POST" class="mt-4">
+                    @csrf
+                    <x-danger-button>Bersihkan Cache</x-danger-button>
+                </form>
+
+            </div>
+
             <div class="bg-white shadow rounded p-6 mt-6">
 
                 <h3 class="font-bold text-lg">

@@ -6,14 +6,20 @@ use App\Models\Category;
 use App\Models\Project;
 use App\Models\Technology;
 use Illuminate\Http\Request;
+use App\Models\Skill;
+use Illuminate\Support\Facades\Cache;
+
 
 class PortfolioController extends Controller
 {
     public function index(Request $request)
     {
         // Mengambil data kategori dan technology untuk pilihan filter.
-        $categories = Category::orderBy('name')->get();
-        $technologies = Technology::orderBy('name')->get();
+        $categories = Cache::remember('portfolio.categories', 3600, fn () =>
+            Category::orderBy('name')->get());
+
+        $technologies = Cache::remember('portfolio.technologies', 3600, fn () =>
+            Technology::orderBy('name')->get());
 
         // Query dasar project beserta relasi yang dibutuhkan.
         $query = Project::with(['category', 'technologies']);
@@ -84,6 +90,20 @@ class PortfolioController extends Controller
             'technologies',
             'sort'
         ));
+    }
+
+    public function home()
+    {
+        $featured = Cache::remember('portfolio.featured', 1800, fn () =>
+            Project::with('category')
+                ->where('status', 'published')
+                ->where('is_featured', true)
+                ->latest()->take(6)->get());
+
+        $skills = Cache::remember('portfolio.skills', 3600, fn () =>
+            Skill::orderBy('name')->get());
+
+        return view('home', compact('featured', 'skills'));
     }
 
     public function show(Project $project)

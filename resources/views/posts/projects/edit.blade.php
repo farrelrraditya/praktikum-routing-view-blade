@@ -43,6 +43,14 @@
                     </div>
 
                     <div class="mb-4">
+                        <label class="inline-flex items-center gap-2">
+                            <input type="checkbox" name="is_featured" value="1"
+                                @checked(old('is_featured', $project->is_featured))>
+                            <span>Tampilkan sebagai project unggulan</span>
+                        </label>
+                    </div>
+
+                    <div class="mb-4">
                         <label>Thumbnail Saat Ini</label>
                         <img src="{{ asset('storage/' . $project->thumbnail) }}"
                              class="w-48 mt-2">

@@ -21,6 +21,9 @@ class Technology extends Model
                 $technology->slug = Str::slug($technology->name);
             }
         });
+
+        static::saved(fn () => Cache::forget('portfolio.technologies'));
+        static::deleted(fn () => Cache::forget('portfolio.technologies'));
     }
 
     public function projects()

@@ -12,6 +12,7 @@ use App\Http\Controllers\ProjectGalleryController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\ContactAdminController;
 
+
 Route::get('/portfolio', [PortfolioController::class, 'index'])
     ->name('portfolio.index');
 
@@ -19,8 +20,7 @@ Route::get('/projects/{project}', [PortfolioController::class, 'show'])
     ->name('portfolio.projects.show');
 
 // Halaman publik
-Route::get('/', [PortfolioController::class, 'index'])
-    ->name('home');
+Route::get('/', [PortfolioController::class, 'home'])->name('home');
 
 // Dashboard setelah login
 Route::get('/dashboard', [DashboardController::class, 'index'])
@@ -55,7 +55,10 @@ Route::prefix('post')
             [ProjectGalleryController::class, 'updateCaption']
         )->name('projects.gallery.caption.update');
 
+        Route::post('cache/clear', [DashboardController::class, 'clearCache'])->name('cache.clear');
+
         Route::get('contacts', [ContactAdminController::class, 'index'])->name('contacts.index');
+
         Route::get('contacts/{contact}', [ContactAdminController::class, 'show'])->name('contacts.show');
 
     });
